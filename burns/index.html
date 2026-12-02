@@ -14,7 +14,7 @@
   color-scheme: dark;
   --bg: #060508; --soft: #0c0b10; --card: #12111a; --card2: #181621; --line: #2a2836; --grid: #1f1d29;
   --txt: #f6f5fa; --muted: #9b99ab; --mute2: #6a687a;
-  --o1: #ffd29a; --o2: #ff8a3d; --o3: #ff6600; --team: #8ab4ff;
+  --o1: #ffd29a; --o2: #ff8a3d; --o3: #ff6600;
   --f-d: "Space Grotesk", system-ui, sans-serif; --f-b: Inter, system-ui, sans-serif; --f-m: "JetBrains Mono", ui-monospace, monospace;
 }
 * { box-sizing: border-box; }
@@ -62,7 +62,6 @@ td { padding: 9px 10px; border-bottom: 1px solid var(--grid); white-space: nowra
 td.r, th.r { text-align: right; }
 td a { color: var(--o2); text-decoration: none; } td a:hover { text-decoration: underline; }
 .tag { font: 600 10px var(--f-b); letter-spacing: .08em; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); }
-.tag.team { color: var(--team); border-color: rgba(138,180,255,.4); }
 .tag.nft { color: var(--o1); border-color: rgba(255,210,154,.35); }
 .pager { display: flex; gap: 8px; justify-content: flex-end; align-items: center; margin-top: 10px; font-size: 13px; color: var(--muted); }
 .pager button { background: var(--soft); border: 1px solid var(--line); color: var(--txt); border-radius: 10px; padding: 6px 12px; cursor: pointer; }
@@ -86,7 +85,7 @@ footer { text-align: center; font-size: 12px; color: var(--mute2); }
     <div class="stats">
       <div class="stat"><b class="num" id="count">…</b><span>burns</span></div>
       <div class="stat"><b class="num" id="wallets">…</b><span>wallets</span></div>
-      <div class="stat"><b class="num" id="team">…</b><span>SKR by the team</span></div>
+      <div class="stat"><b class="num" id="month">…</b><span>SKR this month</span></div>
     </div>
   </div>
 
@@ -103,7 +102,7 @@ footer { text-align: center; font-size: 12px; color: var(--mute2); }
     <div class="pager"><button type="button" id="prev">‹ Prev</button><span id="pinfo"></span><button type="button" id="next">Next ›</button></div>
   </div>
 
-  <footer><span id="updated"></span> · TEAM = wallets of the SKR Burner team · data from the Solana blockchain</footer>
+  <footer><span id="updated"></span> · burns made in the SKR Burner app · data from the Solana blockchain</footer>
 </div>
 
 <script>
@@ -156,7 +155,7 @@ footer { text-align: center; font-size: 12px; color: var(--mute2); }
     rowsNow().then(function (rows) {
       var pages = Math.max(1, Math.ceil(rows.length / PER)); page = Math.min(page, pages - 1)
       $('rows').innerHTML = rows.slice(page * PER, page * PER + PER).map(function (r) {
-        return '<tr><td class="num">' + date(r[1]) + '</td><td class="mono">' + esc(r[2]) + (r[5] ? ' <span class="tag team">TEAM</span>' : '') + (r[4] ? ' <span class="tag nft">NFT</span>' : '') + '</td><td class="r num">' + r[3].toLocaleString('en-US', { maximumFractionDigits: 2 }) + '</td><td class="mono"><a href="https://solscan.io/tx/' + esc(r[0]) + '" target="_blank" rel="noopener">' + esc(r[0].slice(0, 12)) + '… ↗</a></td></tr>'
+        return '<tr><td class="num">' + date(r[1]) + '</td><td class="mono">' + esc(r[2]) + (r[4] ? ' <span class="tag nft">NFT</span>' : '') + '</td><td class="r num">' + r[3].toLocaleString('en-US', { maximumFractionDigits: 2 }) + '</td><td class="mono"><a href="https://solscan.io/tx/' + esc(r[0]) + '" target="_blank" rel="noopener">' + esc(r[0].slice(0, 12)) + '… ↗</a></td></tr>'
       }).join('') || '<tr><td colspan="4" class="muted">No burns match.</td></tr>'
       $('pinfo').textContent = 'page ' + (page + 1) + ' of ' + pages
       $('prev').disabled = page === 0; $('next').disabled = page >= pages - 1
@@ -170,7 +169,7 @@ footer { text-align: center; font-size: 12px; color: var(--mute2); }
 
   get('data/summary.json').then(function (s) {
     S = s
-    $('total').textContent = fmt(s.total); $('count').textContent = fmt(s.count); $('wallets').textContent = fmt(s.wallets); $('team').textContent = fmt(s.team)
+    $('total').textContent = fmt(s.total); $('count').textContent = fmt(s.count); $('wallets').textContent = fmt(s.wallets); $('month').textContent = fmt(s.months[s.months.length - 1][2])
     $('updated').textContent = 'Updated ' + new Date(s.updated * 1000).toISOString().slice(0, 10)
     cur = s.months[s.months.length - 1][0]
     chart(); months(); render()
