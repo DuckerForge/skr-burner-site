@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SKR Burner · Burn Ledger</title>
+<meta name="description" content="Every SKR burned in SKR Burner, one transaction at a time, verified on the Solana blockchain.">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #060508; --soft: #0c0b10; --card: #12111a; --card2: #181621; --line: #2a2836; --grid: #1f1d29;
+  --txt: #f6f5fa; --muted: #9b99ab; --mute2: #6a687a;
+  --o1: #ffd29a; --o2: #ff8a3d; --o3: #ff6600; --team: #8ab4ff;
+  --f-d: "Space Grotesk", system-ui, sans-serif; --f-b: Inter, system-ui, sans-serif; --f-m: "JetBrains Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--txt); font-family: var(--f-b); line-height: 1.5; -webkit-font-smoothing: antialiased;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 18px 60px; }
+a { color: inherit; }
+h1, h3 { font-family: var(--f-d); letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+.wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.top a { text-decoration: none; color: var(--muted); font-size: 14px; }
+.top a:hover { color: var(--txt); }
+.brand { display: flex; align-items: center; gap: 10px; font: 700 18px var(--f-d); color: var(--txt) !important; }
+.brand img { width: 30px; height: 30px; border-radius: 8px; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--o1); outline-offset: 2px; }
+.eyebrow { font: 600 12px var(--f-b); letter-spacing: .16em; text-transform: uppercase; color: var(--o2); }
+.grad { background: linear-gradient(100deg, var(--o3), var(--o2) 60%, var(--o1)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: clamp(16px, 3vw, 24px); min-width: 0; }
+.muted { color: var(--muted); } .mono { font-family: var(--f-m); } .num { font-variant-numeric: tabular-nums; }
+.hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; align-items: end; }
+@media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
+.big { font-family: var(--f-d); font-weight: 700; font-size: clamp(44px, 8vw, 84px); line-height: .95; letter-spacing: -.04em; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.stat { background: var(--soft); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; min-width: 0; }
+.stat b { display: block; font: 700 22px var(--f-d); }
+.stat span { font-size: 12px; color: var(--muted); }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.axis text { fill: var(--mute2); font: 11px var(--f-b); }
+.gridl { stroke: var(--grid); stroke-width: 1; }
+.tip { position: absolute; pointer-events: none; background: var(--card2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 12px;
+  transform: translate(-50%, calc(-100% - 12px)); white-space: nowrap; opacity: 0; transition: opacity .12s; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+.tip b { font-family: var(--f-d); font-size: 15px; }
+.chart-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.chart-h h3 { font-size: 18px; }
+.note { font-size: 12.5px; color: var(--mute2); }
+.months { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.months button { font: 600 12px var(--f-b); color: var(--muted); background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px; cursor: pointer; }
+.months button[aria-pressed="true"] { color: #1a0800; background: var(--o3); border-color: var(--o3); }
+.tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+.tools input { flex: 1 1 240px; min-width: 0; background: var(--soft); border: 1px solid var(--line); border-radius: 12px; color: var(--txt); padding: 10px 12px; font: 14px var(--f-b); }
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; font: 600 11px var(--f-b); letter-spacing: .1em; text-transform: uppercase; color: var(--mute2); padding: 8px 10px; border-bottom: 1px solid var(--line); }
+td { padding: 9px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+td.r, th.r { text-align: right; }
+td a { color: var(--o2); text-decoration: none; } td a:hover { text-decoration: underline; }
+.tag { font: 600 10px var(--f-b); letter-spacing: .08em; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); }
+.tag.team { color: var(--team); border-color: rgba(138,180,255,.4); }
+.tag.nft { color: var(--o1); border-color: rgba(255,210,154,.35); }
+.pager { display: flex; gap: 8px; justify-content: flex-end; align-items: center; margin-top: 10px; font-size: 13px; color: var(--muted); }
+.pager button { background: var(--soft); border: 1px solid var(--line); color: var(--txt); border-radius: 10px; padding: 6px 12px; cursor: pointer; }
+.pager button:disabled { opacity: .4; cursor: default; }
+footer { text-align: center; font-size: 12px; color: var(--mute2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top">
+    <a class="brand" href="../"><img src="../assets/icon.png" alt="">SKR Burner</a>
+    <a href="../">← back to skrburner.xyz</a>
+  </nav>
+
+  <div class="hero">
+    <div>
+      <span class="eyebrow">Total SKR burned, verified on-chain</span>
+      <div class="big num grad" id="total">…</div>
+      <p class="muted" style="margin:8px 0 0">Every burn below links to its transaction on Solscan. Nothing is estimated: if it is not on the blockchain, it is not here.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b class="num" id="count">…</b><span>burns</span></div>
+      <div class="stat"><b class="num" id="wallets">…</b><span>wallets</span></div>
+      <div class="stat"><b class="num" id="team">…</b><span>SKR by the team</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chart-h"><h3>SKR burned over time</h3><span class="note">cumulative · hover a day</span></div>
+    <div class="chart" id="chart"></div>
+  </div>
+
+  <div class="card">
+    <div class="chart-h"><h3>Every burn</h3><span class="note" id="tnote"></span></div>
+    <div class="months" id="months" role="group" aria-label="Month"></div>
+    <div class="tools"><input id="q" placeholder="Search a wallet (first 4 letters) or a transaction signature" aria-label="Search burns"></div>
+    <div class="tbl"><table><thead><tr><th>Date (UTC)</th><th>Wallet</th><th class="r">SKR</th><th>Transaction</th></tr></thead><tbody id="rows"><tr><td colspan="4" class="muted">Loading…</td></tr></tbody></table></div>
+    <div class="pager"><button type="button" id="prev">‹ Prev</button><span id="pinfo"></span><button type="button" id="next">Next ›</button></div>
+  </div>
+
+  <footer><span id="updated"></span> · TEAM = wallets of the SKR Burner team · data from the Solana blockchain</footer>
+</div>
+
+<script>
+(function () {
+  'use strict'
+  var S = null, cache = {}, cur = null, q = '', page = 0, PER = 25
+  var fmt = function (n) { return Math.round(n).toLocaleString('en-US') }
+  var fmtK = function (n) { return n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : String(Math.round(n)) }
+  var date = function (t) { return new Date(t * 1000).toISOString().slice(0, 16).replace('T', ' ') }
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+  var $ = function (id) { return document.getElementById(id) }
+  var mLabel = function (m, long) { return new Date(m + '-01T00:00:00Z').toLocaleString('en', { month: long ? 'long' : 'short', year: long ? 'numeric' : undefined, timeZone: 'UTC' }) }
+  function get(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json() }) }
+  function month(m) { if (!cache[m]) cache[m] = get('data/' + m + '.json'); return cache[m] }
+
+  function chart() {
+    var box = $('chart'); box.innerHTML = ''
+    var W = box.clientWidth || 800, H = Math.max(220, Math.min(320, W * 0.38)), m = { l: 52, r: 16, t: 14, b: 26 }
+    var cum = 0, pts = S.days.map(function (d) { cum += d[2]; return { d: d[0], n: d[1], s: d[2], c: cum } })
+    if (pts.length < 2) return
+    var top = cum * 1.08 // no goal line (owner, 2 dic): the scale follows the total, past 1M too
+    var x = function (i) { return m.l + (i / (pts.length - 1)) * (W - m.l - m.r) }, y = function (v) { return m.t + (1 - v / top) * (H - m.t - m.b) }
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Cumulative SKR burned, ' + fmt(cum) + ' so far"><defs><linearGradient id="ag" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff6600" stop-opacity=".45"/><stop offset="1" stop-color="#ff6600" stop-opacity="0"/></linearGradient></defs><g class="axis">'
+    for (var k = 0; k <= 4; k++) { var v = (top / 4) * k; svg += '<line class="gridl" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(v) + '" y2="' + y(v) + '"/><text x="' + (m.l - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + (v ? fmtK(v) : '0') + '</text>' }
+    pts.forEach(function (p, i) { if (i === 0 || p.d.slice(8) === '01') svg += '<text x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="middle">' + mLabel(p.d.slice(0, 7)) + '</text>' })
+    svg += '</g>'
+    var line = pts.map(function (p, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(p.c).toFixed(1) }).join('')
+    svg += '<path d="' + line + 'L' + x(pts.length - 1) + ',' + y(0) + 'L' + x(0) + ',' + y(0) + 'Z" fill="url(#ag)"/><path d="' + line + '" fill="none" stroke="#ff8a3d" stroke-width="2"/>'
+    svg += '<circle cx="' + x(pts.length - 1) + '" cy="' + y(cum) + '" r="5" fill="#ff8a3d" stroke="#12111a" stroke-width="2"/>'
+    svg += '<line id="xh" y1="' + m.t + '" y2="' + (H - m.b) + '" stroke="#9b99ab" opacity="0"/><circle id="xd" r="5" fill="#ffd29a" stroke="#12111a" stroke-width="2" opacity="0"/><rect id="hit" x="' + m.l + '" y="' + m.t + '" width="' + (W - m.l - m.r) + '" height="' + (H - m.t - m.b) + '" fill="transparent"/></svg><div class="tip"></div>'
+    box.innerHTML = svg
+    var s = box.querySelector('svg'), tip = box.querySelector('.tip'), xh = s.querySelector('#xh'), xd = s.querySelector('#xd')
+    s.querySelector('#hit').addEventListener('pointermove', function (ev) {
+      var r = s.getBoundingClientRect(), px = (ev.clientX - r.left) * (W / r.width)
+      var i = Math.max(0, Math.min(pts.length - 1, Math.round(((px - m.l) / (W - m.l - m.r)) * (pts.length - 1)))), p = pts[i]
+      xh.setAttribute('x1', x(i)); xh.setAttribute('x2', x(i)); xh.setAttribute('opacity', 1); xd.setAttribute('cx', x(i)); xd.setAttribute('cy', y(p.c)); xd.setAttribute('opacity', 1)
+      tip.innerHTML = p.d + '<br><b>' + fmt(p.c) + '</b> SKR total<br><span class="muted">+' + fmt(p.s) + ' that day · ' + p.n + ' burns</span>'
+      tip.style.left = (x(i) / W) * r.width + 'px'; tip.style.top = (y(p.c) / H) * r.height + 'px'; tip.style.opacity = 1
+    })
+    s.querySelector('#hit').addEventListener('pointerleave', function () { tip.style.opacity = 0; xh.setAttribute('opacity', 0); xd.setAttribute('opacity', 0) })
+  }
+
+  function rowsNow() {
+    if (q) return Promise.all(S.months.map(function (m) { return month(m[0]) })).then(function (all) {
+      var out = []; all.slice().reverse().forEach(function (l) { l.forEach(function (r) { if (r[2].toLowerCase().indexOf(q) === 0 || r[0].toLowerCase().indexOf(q) === 0) out.push(r) }) }); return out
+    })
+    return month(cur)
+  }
+  function render() {
+    rowsNow().then(function (rows) {
+      var pages = Math.max(1, Math.ceil(rows.length / PER)); page = Math.min(page, pages - 1)
+      $('rows').innerHTML = rows.slice(page * PER, page * PER + PER).map(function (r) {
+        return '<tr><td class="num">' + date(r[1]) + '</td><td class="mono">' + esc(r[2]) + (r[5] ? ' <span class="tag team">TEAM</span>' : '') + (r[4] ? ' <span class="tag nft">NFT</span>' : '') + '</td><td class="r num">' + r[3].toLocaleString('en-US', { maximumFractionDigits: 2 }) + '</td><td class="mono"><a href="https://solscan.io/tx/' + esc(r[0]) + '" target="_blank" rel="noopener">' + esc(r[0].slice(0, 12)) + '… ↗</a></td></tr>'
+      }).join('') || '<tr><td colspan="4" class="muted">No burns match.</td></tr>'
+      $('pinfo').textContent = 'page ' + (page + 1) + ' of ' + pages
+      $('prev').disabled = page === 0; $('next').disabled = page >= pages - 1
+      $('tnote').textContent = q ? fmt(rows.length) + ' burns match' : fmt(rows.length) + ' burns in ' + mLabel(cur, true) + ' · newest first'
+    }).catch(function () { $('rows').innerHTML = '<tr><td colspan="4" class="muted">Could not load the burns. Reload the page.</td></tr>' })
+  }
+  function months() {
+    $('months').innerHTML = S.months.slice().reverse().map(function (m) { return '<button type="button" data-m="' + m[0] + '" aria-pressed="' + (m[0] === cur) + '">' + mLabel(m[0]) + ' · ' + fmtK(m[2]) + '</button>' }).join('')
+    $('months').querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { cur = b.dataset.m; page = 0; q = ''; $('q').value = ''; months(); render() }) })
+  }
+
+  get('data/summary.json').then(function (s) {
+    S = s
+    $('total').textContent = fmt(s.total); $('count').textContent = fmt(s.count); $('wallets').textContent = fmt(s.wallets); $('team').textContent = fmt(s.team)
+    $('updated').textContent = 'Updated ' + new Date(s.updated * 1000).toISOString().slice(0, 10)
+    cur = s.months[s.months.length - 1][0]
+    chart(); months(); render()
+  }).catch(function () { $('total').textContent = '—' })
+  var tq; $('q').addEventListener('input', function (e) { clearTimeout(tq); tq = setTimeout(function () { q = e.target.value.trim().toLowerCase(); page = 0; render() }, 250) })
+  $('prev').addEventListener('click', function () { page = Math.max(0, page - 1); render() })
+  $('next').addEventListener('click', function () { page++; render() })
+  var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (S) chart() }, 150) })
+})()
+</script>
+</body>
+</html>
