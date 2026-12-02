@@ -116,7 +116,7 @@
         <div class="phone phone--hero phone--shot">
           <div class="phone__notch"></div>
           <div class="phone__screen phone__screen--shot">
-            <img src="screenshots/home.jpg" alt="SKR Burner home on Solana Seeker" class="shot" width="540" height="1201" />
+            <img src="screenshots/home-v2.jpg" alt="SKR Burner home on Solana Seeker" class="shot" width="540" height="1201" />
           </div>
         </div>
         <model-viewer class="hero__pet" src="assets/models/flame.glb"
@@ -136,6 +136,47 @@
       <div class="strip__item"><b id="s-usd">…</b><span id="live-usd-note" data-i18n="stripUsd">value of all burns, live SKR price</span></div>
       <div class="strip__item"><b id="s-paid">…</b><span id="s-paid-sub" data-i18n="stripPaid">SOL paid to players</span></div>
       <div class="strip__item"><b id="s-nft">…</b><span data-i18n="stripNft">NFTs minted by burners</span></div>
+    </section>
+
+    <!-- SKB: our coin -->
+    <section class="section skb" id="skb">
+      <div class="skb__grid">
+        <div class="skb__left reveal">
+          <span class="eyebrow" data-i18n="skbEyebrow">Our coin</span>
+          <h2 class="skb__title" data-i18n-html="skbTitleHtml">The spark behind<br />the <span class="grad">fire.</span></h2>
+          <p class="skb__motto">Every big fire was once a spark. This is ours.</p>
+          <ul class="skb__uses">
+            <li><span class="skb__ico" aria-hidden="true">⚡</span><div><h3 data-i18n="skbU1T">Play Last Spark</h3><p data-i18n="skbU1B">Every spark raises the price and pushes the timer. The last spark when the clock hits zero takes the pot. 20% of every spark is burned.</p></div></li>
+            <li><span class="skb__ico" aria-hidden="true">◆</span><div><h3 data-i18n="skbU2T">Free in the Fire Chests</h3><p data-i18n="skbU2B">Your 3 free Daily Fire Chests can drop SKB, from 1,000 up to 100,000. Seeker phones only.</p></div></li>
+            <li><span class="skb__ico" aria-hidden="true">★</span><div><h3 data-i18n="skbU3T">Hold it, earn Fire Points</h3><p data-i18n="skbU3B">Buy any amount and tap VERIFY in the QUEST tab: 25,000 FP toward your rank.</p></div></li>
+          </ul>
+        </div>
+        <aside class="skb__sheet reveal" aria-label="SKB token details">
+          <div class="skb__head">
+            <img src="assets/ico-skb-coin.png" alt="" width="52" height="52" class="skb__coin" />
+            <div><div class="skb__name">SKR Burner</div><div class="skb__sub">$SKB · Solana</div></div>
+            <span class="skb__live">LIVE</span>
+          </div>
+          <dl class="skb__dl">
+            <dt data-i18n="skbLaunched">Launched on</dt><dd><a id="skb-launch" href="seekerlaunch/" target="_blank" rel="noopener">SKR Launch ↗</a></dd>
+            <dt data-i18n="skbNetwork">Network</dt><dd>Solana</dd>
+            <dt data-i18n="skbStandard">Standard</dt><dd data-i18n="skbStdVal">SPL token, 6 decimals</dd>
+            <dt data-i18n="skbBurned">SKB burned</dt><dd class="skb__big" id="skb-burned">…</dd>
+            <dt data-i18n="skbRound">Last Spark round</dt><dd data-i18n="skbRoundVal">daily, ends 13:00 UTC</dd>
+          </dl>
+          <div class="skb__foot">
+            <div class="skb__ca">
+              <span class="skb__ca-label">CA</span>
+              <code class="skb__ca-addr" id="skb-ca">Gy1WJ2XZ5Nfz2f8tuBwckyva5kfxqpALtw5Pzr5uKBfL</code>
+              <button class="btn btn--primary skb__copy" id="skb-copy" type="button" data-i18n="skbCopy">Copy</button>
+            </div>
+            <div class="skb__links">
+              <a class="btn btn--ghost" href="https://jup.ag/swap/SOL-Gy1WJ2XZ5Nfz2f8tuBwckyva5kfxqpALtw5Pzr5uKBfL" target="_blank" rel="noopener" data-i18n="skbBuy">Buy on Jupiter</a>
+              <a class="btn btn--ghost" href="https://solscan.io/token/Gy1WJ2XZ5Nfz2f8tuBwckyva5kfxqpALtw5Pzr5uKBfL" target="_blank" rel="noopener" data-i18n="skbScan">View on Solscan</a>
+            </div>
+          </div>
+        </aside>
+      </div>
     </section>
 
     <!-- LIVE: numbers straight from the chain and the app database -->
@@ -246,9 +287,9 @@
         </article>
 
         <article class="fcard reveal">
-          <div class="fcard__ico fcard__ico--sm"><img src="assets/ico-skb-coin.png" alt="" width="96" height="96" style="border-radius:50%" /></div>
-          <h3 data-i18n="featSkbTitle">SKB, our coin</h3>
-          <p data-i18n="featSkbBody">«Every big fire was once a spark. This is ours.» Free Fire Chests drop SKB straight to your wallet.</p>
+          <div class="fcard__ico fcard__ico--sm"><img src="assets/ico-app-spark.png" alt="" width="256" height="256" /></div>
+          <h3 data-i18n="featLsTitle">Last Spark</h3>
+          <p data-i18n="featLsBody">A daily SKB round. Every spark raises the price and takes the lead. The last spark when the clock hits zero wins the pot.</p>
         </article>
 
         <article class="fcard reveal">
@@ -435,6 +476,16 @@
           </ul>
         </article>
         <article class="rule reveal">
+          <h3>⚡ <span data-i18n="featLsTitle">Last Spark</span></h3>
+          <ul>
+            <li>One round a day, paid in SKB. The round ends at 13:00 UTC.</li>
+            <li>The first spark costs 100,000 SKB, every next spark costs 4% more. Each spark puts you in the lead and gives 100 Fire Points.</li>
+            <li>Every spark: 70% goes to the pool, 20% is burned, 10% goes to the player you just passed.</li>
+            <li>A spark in the last 5 minutes adds 60 seconds to the clock, up to 30 extra minutes.</li>
+            <li>When the clock hits zero, the last spark wins 50% of the pool, sent to their wallet automatically. The other 50% starts the next round.</li>
+          </ul>
+        </article>
+        <article class="rule reveal">
           <h3>🪙 <span data-i18n="featSkbTitle">SKB, our coin</span></h3>
           <ul>
             <li>SKB is the SKR Burner coin, live on SKR Launch: <code>Gy1WJ2XZ5Nfz2f8tuBwckyva5kfxqpALtw5Pzr5uKBfL</code>. No promises, just good vibes and a Seeker.</li>
@@ -466,43 +517,30 @@
         <figure class="phone phone--shot reveal">
           <div class="phone__notch"></div>
           <div class="phone__screen phone__screen--shot">
-            <img src="screenshots/home.jpg" alt="SKR Burner home" class="shot" width="540" height="1201" loading="lazy" />
+            <img src="screenshots/home-v2.jpg" alt="SKR Burner home" class="shot" width="540" height="1201" loading="lazy" />
           </div>
           <figcaption data-i18n="capHome">Home</figcaption>
         </figure>
-
         <figure class="phone phone--shot reveal phone--center">
           <div class="phone__notch"></div>
           <div class="phone__screen phone__screen--shot">
-            <img src="screenshots/play.jpg" alt="Play hub: Flag Wars, Fire Chests, Inferno Stack" class="shot" width="540" height="1201" loading="lazy" />
+            <img src="screenshots/play-v2.jpg" alt="Play hub: Last Spark, Flag Wars, Fire Chests, Coin Flip" class="shot" width="540" height="1201" loading="lazy" />
           </div>
           <figcaption data-i18n="capPlay">Play hub</figcaption>
         </figure>
-
         <figure class="phone phone--shot reveal">
           <div class="phone__notch"></div>
           <div class="phone__screen phone__screen--shot">
-            <img src="screenshots/fire-chests.jpg" alt="Daily Fire Chests" class="shot" width="720" height="1602" loading="lazy" />
+            <img src="screenshots/lastspark.jpg" alt="Last Spark, the daily SKB round" class="shot" width="540" height="1201" loading="lazy" />
           </div>
-          <figcaption data-i18n="capChests">Daily Fire Chests</figcaption>
+          <figcaption data-i18n="featLsTitle">Last Spark</figcaption>
         </figure>
-
-        <figure class="phone phone--shot reveal phone--art">
+        <figure class="phone phone--shot reveal">
           <div class="phone__notch"></div>
-          <div class="phone__screen phone__screen--art">
-            <img src="assets/flagbearer.png" alt="Flag Bearer" class="shot shot--art" width="611" height="952" loading="lazy" />
-            <span class="shot__label">Flag Wars</span>
+          <div class="phone__screen phone__screen--shot">
+            <img src="screenshots/mintwin.jpg" alt="Mint & Win on a Medium Heat NFT" class="shot" width="540" height="1201" loading="lazy" />
           </div>
-          <figcaption data-i18n="capFlag">Flag Bearer</figcaption>
-        </figure>
-
-        <figure class="phone phone--shot reveal phone--art">
-          <div class="phone__notch"></div>
-          <div class="phone__screen phone__screen--art">
-            <img src="assets/nft-high.png" alt="High-tier burn NFT" class="shot shot--art" width="300" height="450" loading="lazy" />
-            <span class="shot__label">NFT Mint</span>
-          </div>
-          <figcaption data-i18n="capNft">NFT rewards</figcaption>
+          <figcaption data-i18n="featMwTitle">Mint &amp; Win</figcaption>
         </figure>
       </div>
     </section>
@@ -604,5 +642,6 @@
   <script src="i18n.js" defer></script>
   <script src="script.js" defer></script>
   <script src="live.js" defer></script>
+  <script src="skb.js" defer></script>
 </body>
 </html>

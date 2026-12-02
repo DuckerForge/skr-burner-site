@@ -789,3 +789,39 @@ a { color: inherit; text-decoration: none; }
   background: linear-gradient(to bottom, var(--bg) 0%, rgba(6,5,8,0.92) 22%, rgba(6,5,8,0.55) 55%, transparent 100%);
   pointer-events: none;
 }
+
+/* ---------- SKB: our coin (token sheet) ---------- */
+.skb { padding-top: 64px; }
+.skb__grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 28px; align-items: start; }
+.skb__left { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.skb__title { font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.04; margin: 0; text-wrap: balance; }
+.skb__motto { font-family: "Space Grotesk", sans-serif; font-size: 1.15rem; font-style: italic; color: var(--muted); }
+.skb__motto::before { content: "\201C"; color: var(--orange); }
+.skb__motto::after { content: "\201D"; color: var(--orange); }
+.skb__uses { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-top: 4px; }
+.skb__uses li { display: grid; grid-template-columns: 38px 1fr; gap: 12px; align-items: start; }
+.skb__uses h3 { font-size: 1.02rem; }
+.skb__uses p { font-size: 0.92rem; color: var(--muted); }
+.skb__ico { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: var(--orange-soft); color: var(--orange-2); font-weight: 700; }
+.skb__sheet { background: var(--card); border: 1px solid var(--line-solid); border-radius: 24px; overflow: hidden; min-width: 0; }
+.skb__head { display: flex; align-items: center; gap: 14px; padding: 20px 22px; border-bottom: 1px solid var(--line-solid); background: linear-gradient(180deg, var(--card-2), var(--card)); }
+.skb__coin { width: 52px; height: 52px; border-radius: 50%; }
+.skb__name { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.25rem; line-height: 1.1; }
+.skb__sub { font-size: 0.8rem; color: var(--muted); }
+.skb__live { margin-left: auto; display: inline-flex; gap: 6px; align-items: center; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; color: #4ade80; }
+.skb__live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 10px #4ade80; }
+.skb__dl { display: grid; grid-template-columns: auto 1fr; margin: 0; }
+.skb__dl dt, .skb__dl dd { padding: 13px 22px; border-bottom: 1px solid var(--line-solid); margin: 0; font-size: 0.92rem; }
+.skb__dl dt { color: var(--muted); }
+.skb__dl dd { text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
+.skb__dl dd a { color: var(--orange-2); }
+.skb__dl dd a:hover { text-decoration: underline; }
+.skb__big { font-family: "Space Grotesk", sans-serif; font-weight: 700 !important; font-size: 1.1rem !important; color: var(--orange-2); }
+.skb__foot { padding: 16px 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.skb__ca { display: flex; align-items: center; gap: 10px; background: var(--bg-soft); border: 1px solid var(--line-solid); border-radius: 14px; padding: 8px 8px 8px 14px; min-width: 0; }
+.skb__ca-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; color: var(--muted-2); flex: none; }
+.skb__ca-addr { flex: 1; min-width: 0; font-size: 0.8rem; line-height: 1.35; overflow-wrap: anywhere; color: var(--txt); }
+.skb__copy { flex: none; padding: 9px 16px; font-size: 0.85rem; }
+.skb__links { display: flex; gap: 10px; flex-wrap: wrap; }
+.skb__links .btn { flex: 1 1 150px; justify-content: center; }
+@media (max-width: 860px) { .skb__grid { grid-template-columns: 1fr; } }
