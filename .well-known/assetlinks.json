@@ -1,10 +1,41 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls", "delegate_permission/common.get_login_creds"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.duckerforge.skrburn",
-      "sha256_cert_fingerprints": ["BD:DD:5A:D7:41:37:E6:A6:AD:69:77:31:ED:9A:2B:5B:D5:81:69:84:31:01:9B:0D:D1:58:5E:2B:D0:BF:25:0D"]
+      "sha256_cert_fingerprints": [
+        "BD:DD:5A:D7:41:37:E6:A6:AD:69:77:31:ED:9A:2B:5B:D5:81:69:84:31:01:9B:0D:D1:58:5E:2B:D0:BF:25:0D"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.gridlock.app",
+      "sha256_cert_fingerprints": [
+        "86:98:DD:5C:57:F6:42:2B:AE:FE:49:92:55:C7:F6:5E:8E:FE:F3:C9:65:4C:6E:4A:FD:C2:07:A4:5A:F6:33:06"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.speakr.app",
+      "sha256_cert_fingerprints": [
+        "F9:11:9F:D9:E4:DD:88:F6:3B:0A:3D:0A:73:BB:70:68:87:BC:A4:98:11:EB:57:80:10:A3:44:45:D6:61:8E:41"
+      ]
     }
   }
 ]
