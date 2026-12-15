@@ -45,6 +45,7 @@
       <span class="nav__name">SKR&nbsp;Burner</span>
     </a>
     <nav class="nav__links" id="nav-links" aria-label="Primary">
+      <a href="#mine" data-i18n="navMine">SKB Mine</a>
       <a href="#live" data-i18n="navLive">Live</a>
       <a href="#features" data-i18n="navFeatures">Features</a>
       <a href="#play" data-i18n="navPlay">Play</a>
@@ -57,6 +58,7 @@
     </button>
   </header>
   <div class="nav__drawer" id="nav-drawer" hidden>
+    <a href="#mine" data-i18n="navMine">SKB Mine</a>
     <a href="#features" data-i18n="navFeatures">Features</a>
     <a href="#play" data-i18n="navPlay">Play</a>
     <a href="#screens" data-i18n="navScreens">Screens</a>
@@ -141,6 +143,29 @@
       <div class="strip__item"><b id="s-usd">…</b><span id="live-usd-note" data-i18n="stripUsd">value of all burns, live SKR price</span></div>
       <div class="strip__item"><b id="s-paid">…</b><span id="s-paid-sub" data-i18n="stripPaid">SOL paid to players</span></div>
       <div class="strip__item"><b id="s-nft">…</b><span data-i18n="stripNft">NFTs minted by burners</span></div>
+    </section>
+
+    <!-- SKB Mine: the flagship game (15 dic 2026) -->
+    <section class="section mine" id="mine">
+      <div class="mine__head reveal">
+        <span class="eyebrow" data-i18n="mineEyebrow">New in 2.8.9 · the strategy game of SKR Burner</span>
+        <h2 class="mine__title" data-i18n="mineTitle">Build your own SKB Mine</h2>
+        <p class="mine__lead" data-i18n="mineLead">A village on Solana that digs real SKB every hour. Collect it, defend it, grow it, and send it to your wallet.</p>
+        <a class="btn btn--primary" href="#download" data-i18n="mineCta">Get your free mine</a>
+      </div>
+      <div class="mine__grid">
+        <figure class="mine__shot reveal"><img src="screenshots/mine-panel.jpg" alt="SKB Mine: mine, walls, barracks, hospital, dev hut" width="540" height="1161" loading="lazy" /></figure>
+        <ul class="mine__feats reveal">
+          <li class="mine__f"><img src="assets/ico-app-mine.png" alt="" width="256" height="256" loading="lazy" /><div><h3 data-i18n="mineF1T">Free mine for 7 days</h3><p data-i18n="mineF1B">Press GET YOUR FREE MINE: one per Seeker phone. Then recharge it like any mine.</p></div></li>
+          <li class="mine__f"><img src="assets/ico-mine-loot.png" alt="" width="256" height="256" loading="lazy" /><div><h3 data-i18n="mineF2T">Digs SKB every hour</h3><p data-i18n="mineF2B">From 225 SKB an hour at level 1 to 5,400 at level 5. Collect before the storage is full.</p></div></li>
+          <li class="mine__f"><img src="assets/ico-mine-wall.png" alt="" width="256" height="256" loading="lazy" /><div><h3 data-i18n="mineF3T">Walls, barracks, hospital</h3><p data-i18n="mineF3B">Build your defenses and train guards. Bandits only raid mines left alone for 7 days.</p></div></li>
+          <li class="mine__f"><img src="assets/ico-mine-guard.png" alt="" width="256" height="256" loading="lazy" /><div><h3 data-i18n="mineF4T">Rob the dev, every day</h3><p data-i18n="mineF4B">While your mine runs, steal free SKB from the dev hut once a day.</p></div></li>
+          <li class="mine__f"><img src="assets/ico-mine-world.png" alt="" width="256" height="256" loading="lazy" /><div><h3 data-i18n="mineF5T">The World map</h3><p data-i18n="mineF5B">Every player is a village on one map. Raids between players are coming.</p></div></li>
+          <li class="mine__f"><img src="assets/ico-app-tour.png" alt="" width="256" height="256" loading="lazy" /><div><h3 data-i18n="mineF6T">Part of the Daily Tour</h3><p data-i18n="mineF6B">Collecting or robbing the dev is a task of the Daily Tour and its weekly prize.</p></div></li>
+        </ul>
+        <figure class="mine__shot reveal"><img src="screenshots/mine-world.jpg" alt="SKB Mine World map with the players' villages" width="540" height="1161" loading="lazy" /></figure>
+      </div>
+      <p class="mine__note reveal" data-i18n="mineNote">Fair by design: every action is checked by the server and on-chain. The mine pool pays at most 2% of itself a day, shared by every mine, and refills from the games.</p>
     </section>
 
     <!-- SKB: our coin -->
@@ -534,9 +559,9 @@
           <h3>🏆 <span data-i18n="featTourTitle">Daily Tour · new in 2.8.9</span></h3>
           <ul>
             <li>4 tasks every day (UTC): daily check-in, open a Daily Fire Chest, collect or rob the dev in your SKB Mine, burn at least 2 SKR.</li>
-            <li>Finish all 4 every day from Monday to Sunday. Miss a day and that week's tour ends; a new one starts every Monday.</li>
+            <li>Do all 4 every day, Monday to Sunday. Miss a day and your share halves, miss 2 and it is a quarter, miss 3 an eighth; miss 4 and that week is over. A new tour starts every Monday.</li>
             <li>The weekly prize: 1% of the SKB gifts wallet, 2% of the Daily Drop SKR, 5% of what enters Fire Grid, Monkey Cards and SKB Vault, and 69% of what players spend on mine defenses.</li>
-            <li>Split equally among everyone who finishes the week, one share per Seeker phone.</li>
+            <li>Split among everyone still in at the end of the week, in proportion (full, half, quarter, eighth), one share per Seeker phone.</li>
             <li>On Monday you get a CLAIM button: claim within 7 days, or your share goes back into the prize.</li>
           </ul>
         </article>
